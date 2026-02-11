@@ -3,16 +3,41 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "http-healthcheck-cli"
-version = "0.1.0"
-description = "Minimal HTTP/HTTPS healthcheck CLI (status + latency)."
+name = "endpoint-pulse-cli"
+version = "0.2.0"
+description = "Probe HTTP/HTTPS endpoints for status and response latency from the terminal."
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
+authors = [{name = "Ruslan"}]
+keywords = ["cli", "python", "developer-tools"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Intended Audience :: Developers",
+  "Environment :: Console",
+]
 dependencies = []
 
+[project.urls]
+Homepage = "https://github.com/WaiperOK/endpoint-pulse-cli"
+Issues = "https://github.com/WaiperOK/endpoint-pulse-cli/issues"
+
 [project.scripts]
-http-healthcheck-cli = "http_healthcheck_cli.cli:main"
+endpoint-pulse-cli = "http_healthcheck_cli.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+ignore = ["E501"]
